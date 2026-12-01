@@ -1,68 +1,256 @@
-# SGA Pronto-Socorro
+# Sistema de Gerenciamento de Atendimentos de Pronto-Socorro
 
-Sistema de Atendimentos de Pronto-Socorro (Projeto Integrador 2).
+Sistema web desenvolvido pelo Grupo 6 para o gerenciamento de atendimentos em um pronto-socorro, como parte do componente curricular Projeto Integrador II, do curso de Sistemas de Informação da PUC-Campinas.
 
-## Grupo 6:
+O sistema permite acompanhar o fluxo de atendimento dos pacientes, desde o cadastro na recepção até a triagem de enfermagem e a confirmação do atendimento médico.
+
+---
+
+## Grupo 6
+
 - Lucas Joaquim de Souza
 - Julia Baxega dos Reis
 - Guilherme Paulino dos S. Alves
 - Maria Teodora Santana Martin
 - Murilo Boschiero
 
-## Como executar
+---
 
-1. Esteja na rede da puc, presencialmente ou por vpn, para se conectar ao banco;
-2. Tenha node instalado no computador;
-3. Execute os comandos:
+## Como executar o projeto
 
+### Pré-requisitos
+
+- Node.js instalado.
+- Acesso à rede da PUC-Campinas, presencialmente ou por VPN, para conexão com o banco de dados Oracle.
+
+### Instalação
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/Murilo-Bsc/Projeto-Integrador-II---Grupo-6.git
+```
+
+2. Acesse a pasta do projeto:
+
+```bash
+cd Projeto-Integrador-II---Grupo-6
+```
+
+3. Instale as dependências:
+
+```bash
 npm install
+```
+
+4. Inicie o servidor:
+
+```bash
 npm start
+```
 
-4. Acesse http://localhost:3000
+5. Acesse a aplicação pelo navegador:
 
-Para parar o site, aperte CTRL + C no terminal em que foi aberto o node.
+```text
+http://localhost:3000
+```
 
-## Estrutura
+Para encerrar a aplicação, pressione `Ctrl + C` no terminal.
 
-rotas/             recepcao.js, triagem.js, medico.js
-public/            páginas HTML, style.css e js/
-sql/               scripts do banco
-server.js          configuração do Express
-banco.js           conexão e funções de acesso ao Oracle
-util.js            validações e funções de apoio
+---
 
-## Páginas
+## Estrutura do projeto
 
-Página | Função
+```text
+Projeto-Integrador-II---Grupo-6/
+│
+├── public/
+│   ├── js/
+│   ├── index.html
+│   ├── cadastro.html
+│   ├── cancelar.html
+│   ├── triagem.html
+│   ├── painel.html
+│   ├── atendimento.html
+│   └── style.css
+│
+├── rotas/
+│   ├── recepcao.js
+│   ├── triagem.js
+│   └── medico.js
+│
+├── sql/
+│   ├── 01-criar_tabelas.sql
+│   ├── 02-classificação_risco.sql
+│   └── 03-dados_exemplo.sql
+│
+├── banco.js
+├── server.js
+├── util.js
+├── package.json
+└── README.md
+```
 
-`index.html` | Recepção: consulta, alteração e cancelamento
-`cadastro.html` | Novo atendimento (ou alteração, com `?id=AT0001`)
-`cancelar.html` | Cancelamento (`?id=AT0001`)
-`triagem.html` | Triagem da enfermagem
-`painel.html` | Painel de atendimentos do médico
-`atendimento.html` | Medicações e confirmação (`?id=AT0001`)
+### Descrição dos diretórios e arquivos
+
+| Diretório/Arquivo | Descrição |
+|---|---|
+| `public/` | Contém as páginas HTML, os arquivos CSS e os scripts JavaScript do front-end. |
+| `public/js/` | Armazena os scripts responsáveis pelas funcionalidades e interações das páginas. |
+| `rotas/` | Contém as rotas da API, organizadas por setor do sistema. |
+| `sql/` | Armazena os scripts SQL para criação das tabelas e inserção de dados. |
+| `server.js` | Responsável pela configuração e inicialização do servidor Express. |
+| `banco.js` | Gerencia a conexão e as operações com o banco de dados Oracle. |
+| `util.js` | Reúne funções auxiliares, validações e tratamento de erros. |
+| `package.json` | Contém as dependências e configurações do projeto. |
+
+---
+
+## Páginas do sistema
+
+| Página | Funcionalidade |
+|---|---|
+| `index.html` | Tela inicial da recepção, permitindo consultar e visualizar os atendimentos. |
+| `cadastro.html` | Realiza o cadastro de pacientes e a criação de novos atendimentos, além de permitir alterações. |
+| `cancelar.html` | Permite realizar o cancelamento de atendimentos. |
+| `triagem.html` | Interface utilizada pela enfermagem para registrar os dados da triagem e classificar o risco do paciente. |
+| `painel.html` | Painel médico que apresenta a fila de atendimentos organizada por prioridade. |
+| `atendimento.html` | Interface para registro de medicações, observações e confirmação do atendimento médico. |
+
+---
+
+## Funcionalidades
+
+### Recepção
+
+- Cadastro de pacientes.
+- Geração automática do número de atendimento.
+- Consulta de atendimentos por nome, CPF ou número.
+- Visualização dos dados dos pacientes.
+- Alteração de informações cadastrais e da queixa inicial.
+- Cancelamento de atendimentos mediante registro do motivo.
+
+### Triagem de enfermagem
+
+- Consulta da fila de pacientes aguardando triagem.
+- Registro das principais queixas do paciente.
+- Registro dos sinais vitais, incluindo pressão arterial, temperatura corporal e batimentos cardíacos.
+- Classificação de risco conforme o Protocolo de Manchester.
+- Encaminhamento do paciente para a fila médica.
+
+### Atendimento médico
+
+- Visualização do painel de atendimentos.
+- Organização da fila conforme a classificação de risco e o horário de chegada.
+- Consulta dos dados cadastrais e das informações registradas na triagem.
+- Registro de medicações e observações.
+- Confirmação do atendimento médico.
+
+---
+
+## Classificação de risco
+
+O sistema utiliza cinco categorias de classificação de risco, seguindo o Protocolo de Manchester:
+
+| Classificação | Cor | Prioridade | Tempo máximo de referência |
+|---|---|---|---|
+| Emergência | Vermelho | 1 | Imediato |
+| Muito urgente | Laranja | 2 | 10 minutos |
+| Urgente | Amarelo | 3 | 60 minutos |
+| Pouco urgente | Verde | 4 | 120 minutos |
+| Não urgente | Azul | 5 | 240 minutos |
+
+A organização da fila médica considera a prioridade da classificação de risco e o horário de chegada do paciente.
+
+---
 
 ## API
 
-Método e rota | Ação
+A aplicação possui uma API desenvolvida com Node.js e Express, responsável pela comunicação entre o front-end e o banco de dados.
 
-GET `/api/recepcao?busca=` | Lista/consulta atendimentos
-GET `/api/recepcao/:numero` | Dados de um atendimento
-POST `/api/recepcao` | Cadastra paciente e atendimento
-PUT `/api/recepcao/:numero` | Altera atendimento
-POST `/api/recepcao/:numero/cancelar` | Cancela atendimento
-GET `/api/triagem/fila` | Pacientes aguardando triagem
-POST `/api/triagem` | Registra a triagem
-GET `/api/painel` | Fila do médico por prioridade
-GET `/api/painel/:numero` | Dados do atendimento a atender
-POST `/api/painel/:numero/confirmar` | Lança medicações e confirma
+### Recepção
 
-Erros voltam como `{ "erro": "mensagem" }`.
+| Método HTTP | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/recepcao?busca=` | Lista e consulta atendimentos. |
+| GET | `/api/recepcao/:numero` | Consulta um atendimento específico. |
+| POST | `/api/recepcao` | Cadastra o paciente e cria um atendimento. |
+| PUT | `/api/recepcao/:numero` | Altera os dados de um atendimento. |
+| POST | `/api/recepcao/:numero/cancelar` | Realiza o cancelamento de um atendimento. |
+
+### Triagem
+
+| Método HTTP | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/triagem/fila` | Consulta os pacientes aguardando triagem. |
+| POST | `/api/triagem` | Registra as informações da triagem. |
+
+### Atendimento médico
+
+| Método HTTP | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/painel` | Consulta a fila de atendimentos médicos. |
+| GET | `/api/painel/:numero` | Consulta os dados de um atendimento específico. |
+| POST | `/api/painel/:numero/confirmar` | Registra as medicações e confirma o atendimento. |
+
+As respostas da API são disponibilizadas no formato JSON.
+
+---
 
 ## Banco de dados
 
-- `paciente`: dados pessoais.
-- `atendimento`: número (AT0001...), paciente, chegada, queixa inicial e status (`AGUARDANDO_TRIAGEM`, `AGUARDANDO_MEDICO`, `CONFIRMADO`, `CANCELADO`).
-- `triagem`: sinais vitais, queixas e cor de risco do atendimento.
-- `classificacao_risco`: cores do Protocolo de Manchester e prioridade.
-- `consulta_medica`: medicações e confirmação do médico.
+O sistema utiliza o Oracle Database como sistema gerenciador de banco de dados relacional.
+
+As principais tabelas utilizadas são:
+
+| Tabela | Descrição |
+|---|---|
+| `PACIENTE` | Armazena os dados pessoais e cadastrais dos pacientes. |
+| `ATENDIMENTO` | Registra os atendimentos, incluindo número identificador, data de chegada, queixa inicial e situação. |
+| `TRIAGEM` | Armazena as informações da triagem, os sinais vitais e a classificação de risco. |
+| `CLASSIFICACAO_RISCO` | Armazena as categorias de risco, suas prioridades e os tempos de referência. |
+| `CONSULTA_MEDICA` | Registra as medicações, observações e informações da confirmação médica. |
+
+### Status dos atendimentos
+
+Os atendimentos possuem os seguintes estados:
+
+- `AGUARDANDO_TRIAGEM`
+- `AGUARDANDO_MEDICO`
+- `CONFIRMADO`
+- `CANCELADO`
+
+### Scripts SQL
+
+Os scripts de criação e preparação do banco de dados estão disponíveis na pasta `sql/`:
+
+1. `01-criar_tabelas.sql`: criação das tabelas e estruturas do banco.
+2. `02-classificação_risco.sql`: inserção das classificações de risco.
+3. `03-dados_exemplo.sql`: inserção de dados para testes.
+
+---
+
+## Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| HTML5 | Estrutura das páginas do sistema. |
+| CSS3 | Estilização das interfaces. |
+| JavaScript | Desenvolvimento das funcionalidades do front-end e back-end. |
+| Node.js | Ambiente de execução do servidor. |
+| Express | Gerenciamento do servidor e das rotas da API. |
+| Oracle Database | Gerenciamento e armazenamento dos dados. |
+
+---
+
+## Instituição de ensino
+
+**Pontifícia Universidade Católica de Campinas (PUC-Campinas)**
+
+Curso: Sistemas de Informação
+
+Componente curricular: Projeto Integrador II
+
+Ano: 2026
+
+Grupo: 6
